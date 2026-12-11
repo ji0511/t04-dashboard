@@ -106,7 +106,6 @@ function App() {
 
   const fetchExchangeRate = async () => {
     setLoading(true)
-    setError('')
 
     try {
       const { data, error: functionError } =
@@ -125,6 +124,7 @@ function App() {
       setReading(data.reading)
       setFreshness(data.status.freshness)
       setDelta(data.delta ?? null)
+      setError('')
     } catch (err) {
       console.error('환율 조회 실패:', err)
 
@@ -222,6 +222,23 @@ function App() {
           기준일: {reading?.record_date || '아직 조회하지 않았습니다.'}
         </p>
 
+        {freshness === 'stale' && (
+          <aside className="stale-notice" role="status" aria-live="polite">
+            <strong>오래된 환율 데이터입니다</strong>
+            <p>
+              {reading
+                ? '새 환율을 가져오지 못해 마지막으로 정상 조회한 값을 표시하고 있습니다.'
+                : '환율 조회에 실패했고 표시할 정상 데이터가 없습니다.'}
+            </p>
+            {reading && (
+              <p>
+                마지막 정상 조회 시각: <strong>{formatKST(reading.fetched_at)}</strong>
+              </p>
+            )}
+            {error && <p>조회 실패 원인: {error}</p>}
+          </aside>
+        )}
+
         <button
           className="refresh-button"
           onClick={fetchExchangeRate}
@@ -230,7 +247,7 @@ function App() {
           {loading ? '조회 중...' : '↻ 환율 다시 조회'}
         </button>
 
-        {error && (
+        {error && freshness !== 'stale' && (
           <p className="error-message">조회 상태: {error}</p>
         )}
       </section>

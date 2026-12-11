@@ -132,6 +132,29 @@ body {
   margin-top: 12px;
 }
 
+.stale-notice {
+  margin-top: 20px;
+  padding: 16px 18px;
+  border: 1px solid #f0c36d;
+  border-radius: 10px;
+  color: #754b12;
+  background: #fff8e8;
+  font-size: 14px;
+  line-height: 1.6;
+}
+
+.stale-notice > strong {
+  font-size: 15px;
+}
+
+.stale-notice p {
+  margin: 6px 0 0;
+}
+
+.stale-notice p strong {
+  font-weight: 700;
+}
+
 .refresh-button {
   margin-top: 28px;
   padding: 14px 24px;
